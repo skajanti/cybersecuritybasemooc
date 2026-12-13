@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <title>todo</title>
+    </head>
+
+    <body>
+        <table>
+        <tr>
+        <!-- <th style="text-align:left">Username: <td>{{user.username}}  -->
+        <th style="text-align:left">Username: <td>{{name}} 
+        </table>
+
+
+        <form action='logout/' method="POST">
+            {% csrf_token %}
+            <input type="submit" value="Logout"/>
+        </form>
+        <h2>Notes</h2>
+        <table>
+            {% for task in tasks %}
+            <tr>
+                <td>
+                    <!-- {{task.task}} -->
+                    {{task}}
+                </td>
+                <td>
+                    <!-- <form action="delete/" method="POST"> -->
+                    <form action="{{name}}/delete/" method="POST">
+                        {% csrf_token %}
+                        <!-- <input type="hidden" name="text" value="{{task.task}}" /> -->
+                        <input type="hidden" name="text" value="{{task}}" />
+                        <input type="submit" value="Delete"/>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <!-- <form action='add/' method="POST" enctype="multipart/form-data"> -->
+        <form action="{{name}}/add/" method="POST" enctype="multipart/form-data">
+			{% csrf_token %}
+			<input type="text" name="addedtask" id="addedtask"/>
+            <input type="submit" value="Add note"/>
+        </form>
+    </body>
